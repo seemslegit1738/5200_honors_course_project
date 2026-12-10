@@ -39,6 +39,6 @@ void euclidean_algorithm(int a, int b) {
 	int quotient = q.at(q.size() - 1);
 	auto a_and_b = bezouts_identity(r, q);
 
-	std::cout << "Quotient: " << quotient << "\n";
+	std::cout << "GCD: " << quotient << "\n";
 	std::cout << "Equation solution: " << std::get<0>(a_and_b) << "a, " << std::get<1>(a_and_b) << "b\n";
 }
