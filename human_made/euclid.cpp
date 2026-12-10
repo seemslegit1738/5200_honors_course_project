@@ -7,11 +7,11 @@ std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q) {
 	// i = index of r_i
 	// coefficient index 0: r_(i - 2) coefficient
 	// index 1: r_(i - 1) coefficient
-	std::tuple<int, int> coefficients = {1, q.at(q.size() - 1) * -1};
+	std::tuple<int, int> coefficients = {1, q.at(q.size() - 2) * -1};
 
 	int q_last_index = q.size() - 1;
 	int temp = 0;
-	for(int i = q_last_index - 1; i >= 0; i--) {
+	for(int i = q_last_index - 2; i >= 0; i--) {
 		temp = std::get<0>(coefficients);
 		std::get<0>(coefficients) = std::get<1>(coefficients);
 		std::get<1>(coefficients) *= q[i] * -1;
