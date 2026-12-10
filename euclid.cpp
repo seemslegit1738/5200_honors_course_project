@@ -1,6 +1,26 @@
 #include "euclid.h"
+/*
+	r_i = r_(i - 2) - q_i(r_(i - 1))
+	Base case:
+*/
+std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q) {
+	// i = index of r_i
+	// coefficient index 0: r_(i - 2) coefficient
+	// index 1: r_(i - 1) coefficient
+	std::tuple<int, int> coefficients = {1, q.at(q.size() - 1) * -1};
 
-int euclidean_algorithm(int a, int b) {
+	int q_last_index = q.size() - 1;
+	int temp = 0;
+	for(int i = q_last_index - 1; i >= 0; i--) {
+		temp = std::get<0>(coefficients);
+		std::get<0>(coefficients) = std::get<1>(coefficients);
+		std::get<1>(coefficients) *= q[i] * -1;
+		std::get<1>(coefficients) += temp;
+	}
+	return coefficients;
+}
+
+void euclidean_algorithm(int a, int b) {
 	std::vector<int> r = {};
 	if (a >= b) {
 		r.push_back(a); r.push_back(b);
@@ -16,26 +36,9 @@ int euclidean_algorithm(int a, int b) {
 		i++;
 	}
 
-	return q.at(q.size() - 1);
-}
+	int quotient = q.at(q.size() - 1);
+	auto a_and_b = bezouts_identity(r, q);
 
-/*
-	r_i = r_(i - 2) - q_i(r_(i - 1))
-	Base case:
-*/
-std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q) {
-	// i = index of r_i
-	// coefficient index 0: r_(i - 2) coefficient
-	// index 1: r_(i - 1) coefficient
-	std::tuple<int, int> coefficients = {1, q.at(q.size() - 1) * -1};
-
-	int q_last_index = q.size() - 1;
-	int temp = 0;
-	for(int i = q_last_index - 1; i >= 0; i--) {
-		temp = std::get<0>(coefficients);
-		std::get<0>(coefficients) *= q[i] * -1;
-		std::get<1>(coefficients) *= q[i] * -1;
-		std::get<1>(coefficients) += temp;
-	}
-	return coefficients;
+	std::cout << "Quotient: " << quotient << "\n";
+	std::cout << "Equation solution: " << std::get<0>(a_and_b) << "a, " << std::get<1>(a_and_b) << "b\n";
 }
