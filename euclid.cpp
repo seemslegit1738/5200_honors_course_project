@@ -23,13 +23,19 @@ int euclidean_algorithm(int a, int b) {
 	r_i = r_(i - 2) - q_i(r_(i - 1))
 	Base case:
 */
-std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q, int i) {
+std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q) {
 	// i = index of r_i
 	// coefficient index 0: r_(i - 2) coefficient
 	// index 1: r_(i - 1) coefficient
-	if (i > -1)
-		std::tuple<int, int> coefficients = {1, q.at(q.size() - 1) * -1};
-	else
+	std::tuple<int, int> coefficients = {1, q.at(q.size() - 1) * -1};
 
-	return {0, 0};
+	int q_last_index = q.size() - 1;
+	int temp = 0;
+	for(int i = q_last_index - 1; i >= 0; i--) {
+		temp = std::get<0>(coefficients);
+		std::get<0>(coefficients) *= q[i] * -1;
+		std::get<1>(coefficients) *= q[i] * -1;
+		std::get<1>(coefficients) += temp;
+	}
+	return coefficients;
 }
