@@ -3,6 +3,10 @@
 	r_i = r_(i - 2) - q_i(r_(i - 1))
 	Base case:
 */
+bool validate_bezouts_identity(int a, int b, int gcd, int x, int y) {
+	return (a * x) + (b * y) == gcd;	
+}
+
 std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q) {
 	// i = index of r_i
 	// coefficient index 0: r_(i - 2) coefficient
@@ -41,4 +45,10 @@ void euclidean_algorithm(int a, int b) {
 
 	std::cout << "GCD: " << gcd << "\n";
 	std::cout << "Equation solution: " << std::get<0>(a_and_b) << "a, " << std::get<1>(a_and_b) << "b\n";
+	std::cout << "Valid Bezout Identity: ";
+	if (validate_bezouts_identity(a, b, gcd, std::get<0>(a_and_b), std::get<1>(a_and_b))) {
+		std::cout << "Yes\n";
+	} else {
+		std::cout << "No!\n";
+	}
 }
