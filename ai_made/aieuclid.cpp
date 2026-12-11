@@ -23,6 +23,10 @@ int extendedGCD(int a, int b, int &x, int &y)
 
     return gcd;
 }
+// Check Bezout's Identity
+bool validate_bezout_identity(int a, int b, int gcd, int x, int y) {
+	return (a * x) + (b * y) == gcd;
+}
 
 int main()
 {
@@ -41,6 +45,11 @@ int main()
          << b << "(" << y << ") = "
          << gcd << endl;
 */
+    cout << "Valid Bezout Identity: ";
+    if (validate_bezout_identity(a, b, gcd, x, y))
+	    cout << "Yes\n";
+    else 
+	    cout << "No!\n";
 
     return 0;
 }
