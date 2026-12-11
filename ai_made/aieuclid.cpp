@@ -37,6 +37,7 @@ int main()
 
     int gcd = extendedGCD(a, b, x, y);
 
+    cout << "Numbers: " << a << ", " << b << endl;
     cout << "GCD: " << gcd << endl;
     cout << "Equation solution: " << x << "a, " << y << "b" << endl;
 /*

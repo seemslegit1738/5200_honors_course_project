@@ -4,6 +4,10 @@
 	Base case:
 */
 bool validate_bezouts_identity(int a, int b, int gcd, int x, int y) {
+	if (b > a) {
+		int temp = a;
+		a = b;
+		b = temp;
 	return (a * x) + (b * y) == gcd;	
 }
 
@@ -50,6 +54,7 @@ void euclidean_algorithm(int a, int b) {
 		gcd = r.at(r.size() - 2);
 	auto a_and_b = bezouts_identity(r, q);
 
+	std::cout << "Numbers: " << a << ", " << b << "\n";
 	std::cout << "GCD: " << gcd << "\n";
 	std::cout << "Equation solution: " << std::get<0>(a_and_b) << "a, " << std::get<1>(a_and_b) << "b\n";
 	std::cout << "Valid Bezout Identity: ";
