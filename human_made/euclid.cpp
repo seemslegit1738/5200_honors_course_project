@@ -11,6 +11,9 @@ std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q) {
 	// i = index of r_i
 	// coefficient index 0: r_(i - 2) coefficient
 	// index 1: r_(i - 1) coefficient
+	if (q.size() <= 1) {
+		return {0, 0};
+	}
 	std::tuple<int, int> coefficients = {1, q.at(q.size() - 2) * -1};
 
 	int q_last_index = q.size() - 1;
@@ -40,7 +43,11 @@ void euclidean_algorithm(int a, int b) {
 		i++;
 	}
 
-	int gcd = r.at(r.size() - 2);
+	int gcd;
+	if (r.size() < 2)
+		gcd = r.at(0);
+	else
+		gcd = r.at(r.size() - 2);
 	auto a_and_b = bezouts_identity(r, q);
 
 	std::cout << "GCD: " << gcd << "\n";
