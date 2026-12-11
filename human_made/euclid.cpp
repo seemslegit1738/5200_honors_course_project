@@ -17,7 +17,7 @@ std::tuple<int, int> bezouts_identity(std::vector<int> r, std::vector<int> q) {
 	// coefficient index 0: r_(i - 2) coefficient
 	// index 1: r_(i - 1) coefficient
 	if (q.size() <= 1) {
-		return {0, 0};
+		return {1, 0};
 	}
 	std::tuple<int, int> coefficients = {1, q.at(q.size() - 2) * -1};
 
