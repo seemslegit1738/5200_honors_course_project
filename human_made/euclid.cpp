@@ -8,6 +8,7 @@ bool validate_bezouts_identity(int a, int b, int gcd, int x, int y) {
 		int temp = a;
 		a = b;
 		b = temp;
+	}
 	return (a * x) + (b * y) == gcd;	
 }
 
